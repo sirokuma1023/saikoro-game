@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>サイコロ販売ゲーム｜再現性を体験する</title>
+  <style>
+    :root {
+      --bg: #f7f8fc;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --blue: #2563eb;
+      --blue-2: #1d4ed8;
+      --green: #059669;
+      --orange: #d97706;
+      --red: #dc2626;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #eff6ff 0%, #ffffff 70%);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 28px;
+      margin-bottom: 22px;
+    }
+
+    h1, h2, h3 {
+      margin: 0 0 12px;
+      letter-spacing: -0.02em;
+    }
+
+    p { margin: 0 0 10px; }
+
+    .muted { color: var(--muted); }
+
+    .pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--blue-2);
+      background: #dbeafe;
+      border-radius: 999px;
+      padding: 7px 12px;
+      margin-bottom: 10px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 20px;
+    }
+
+    .stack {
+      display: grid;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+
+    .row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: end;
+    }
+
+    .field {
+      flex: 1 1 180px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid #d1d5db;
+      background: #fff;
+      font-size: 14px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 16px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 800;
+      transition: 0.15s ease;
+    }
+
+    button:hover { transform: translateY(-1px); }
+
+    .primary { background: var(--blue); color: #fff; }
+    .primary:hover { background: var(--blue-2); }
+    .secondary { background: #e0e7ff; color: #3730a3; }
+    .ghost { background: #f3f4f6; color: #111827; }
+
+    .strategy-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .strategy {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      background: #fafafa;
+    }
+
+    .strategy.active {
+      border-color: #93c5fd;
+      background: #eff6ff;
+    }
+
+    .kpi-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .metric {
+      background: #fafafa;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .metric .label {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .metric .value {
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      margin-top: 4px;
+    }
+
+    .rolls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .die {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: #111827;
+      color: #fff;
+      font-size: 20px;
+      font-weight: 900;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      padding: 9px 8px;
+      border-bottom: 1px solid var(--line);
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    th {
+      background: #fafafa;
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .good { color: var(--green); font-weight: 800; }
+    .warn { color: var(--orange); font-weight: 800; }
+    .bad { color: var(--red); font-weight: 800; }
+
+    .teacher {
+      background: #fff7ed;
+      border-color: #fed7aa;
+    }
+
+    .teacher ul {
+      margin: 10px 0 0 18px;
+      padding: 0;
+    }
+
+    .small {
+      font-size: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      .strategy-grid, .kpi-box { grid-template-columns: 1fr; }
+      .wrap { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="pill">授業用Webアプリ</div>
+      <h1>サイコロ販売ゲーム｜再現性を体験する</h1>
+      <p class="muted">「たまたま勝つ」と「安定して勝つ」の違いを、サイコロの戦略比較で見える化するアプリです。今回は差が出やすいように、<strong>5個のサイコロ</strong>、<strong>成功／失敗の閾値</strong>、<strong>失敗ペナルティ</strong>、<strong>複数ラウンド比較</strong>を入れています。</p>
+    </section>
+
+    <div class="layout">
+      <div class="stack">
+        <section class="card">
+          <h2>1. 設定</h2>
+          <div class="row" style="margin-top:10px;">
+            <div class="field">
+              <label for="teamName">チーム名</label>
+              <input id="teamName" value="Aチーム" />
+            </div>
+            <div class="field">
+              <label for="strategy">戦略</label>
+              <select id="strategy">
+                <option value="A">A：運ゲー型（1個目だけ採用）</option>
+                <option value="B">B：平均型（5個の平均）</option>
+                <option value="C">C：保険型（最低値を1つ捨てて平均）</option>
+                <option value="D">D：中央値型（真ん中の値を採用）</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="roundLabel">ラウンド名</label>
+              <input id="roundLabel" value="ラウンド1" />
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>2. ルール</h2>
+          <p>サイコロを <strong>5個</strong> 振ります。各戦略で採用する値を決め、その採用値に対して次の点数ルールを適用します。</p>
+          <ul>
+            <li>採用値が <strong>4以上</strong> → <strong>+10点</strong>（成功）</li>
+            <li>採用値が <strong>3以下</strong> → <strong>0点</strong>（失敗）</li>
+            <li>ただし採用値が <strong>1または2</strong> → <strong>-10点</strong>（大失敗ペナルティ）</li>
+          </ul>
+          <p class="muted small">この設計により、単発の運任せは上下にブレやすく、安定型は大失敗を避けやすくなります。</p>
+        </section>
+
+        <section class="card">
+          <h2>3. 戦略の比較</h2>
+          <div class="strategy-grid" id="strategyCards">
+            <div class="strategy" data-code="A"><strong>A：運ゲー型</strong><br><span class="muted">1個目だけ採用。大当たりはあるが、最もブレる。</span></div>
+            <div class="strategy" data-code="B"><strong>B：平均型</strong><br><span class="muted">5個の平均。極端な出目がならされる。</span></div>
+            <div class="strategy" data-code="C"><strong>C：保険型</strong><br><span class="muted">最低値を捨てて平均。大失敗を切りやすい。</span></div>
+            <div class="strategy" data-code="D"><strong>D：中央値型</strong><br><span class="muted">真ん中の値を使う。外れ値の影響を抑える。</span></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>4. プレイ</h2>
+          <div class="row" style="margin-top:10px;">
+            <button class="primary" id="playBtn">5個振る</button>
+            <button class="secondary" id="saveBtn">結果を保存</button>
+            <button class="ghost" id="resetCurrentBtn">現在結果を消す</button>
+            <button class="ghost" id="resetAllBtn">全記録を消す</button>
+          </div>
+
+          <div style="margin-top:16px;">
+            <div class="muted">出目</div>
+            <div class="rolls" id="rolls"></div>
+          </div>
+
+          <div class="kpi-box" style="margin-top:16px;">
+            <div class="metric">
+              <div class="label">採用値</div>
+              <div class="value" id="selectedValue">-</div>
+            </div>
+            <div class="metric">
+              <div class="label">得点</div>
+              <div class="value" id="scoreValue">-</div>
+            </div>
+          </div>
+
+          <div class="metric" style="margin-top:12px;">
+            <div class="label">判定</div>
+            <div class="value" id="judgeText" style="font-size:24px;">-</div>
+            <div class="muted" id="resultExplain" style="margin-top:6px;">まだ実行していません。</div>
+          </div>
+        </section>
+      </div>
+
+      <div class="stack">
+        <section class="card">
+          <h2>5. 記録一覧</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>ラウンド</th>
+                <th>チーム</th>
+                <th>戦略</th>
+                <th>出目</th>
+                <th>採用値</th>
+                <th>得点</th>
+              </tr>
+            </thead>
+            <tbody id="recordsBody">
+              <tr><td colspan="6" class="muted">まだ記録がありません。</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="card">
+          <h2>6. 比較サマリー</h2>
+          <div id="summary" class="muted">同じ戦略で複数回保存すると、安定性の比較が表示されます。</div>
+        </section>
+
+        <section class="card teacher">
+          <h2>授業での使い方</h2>
+          <ul>
+            <li>各チームに戦略を固定で割り当てる。</li>
+            <li>同じ戦略で3ラウンドくらい回す。</li>
+            <li>平均点だけでなく、<strong>ブレ幅</strong>と<strong>大失敗の数</strong>を比較する。</li>
+            <li>最後に「もう一回やるならどの戦略か」を考えさせる。</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const strategyNames = {
+      A: '運ゲー型',
+      B: '平均型',
+      C: '保険型',
+      D: '中央値型'
+    };
+
+    let current = null;
+    let records = [];
+
+    const strategySelect = document.getElementById('strategy');
+    const strategyCards = document.querySelectorAll('.strategy');
+    const teamNameEl = document.getElementById('teamName');
+    const roundLabelEl = document.getElementById('roundLabel');
+    const rollsEl = document.getElementById('rolls');
+    const selectedValueEl = document.getElementById('selectedValue');
+    const scoreValueEl = document.getElementById('scoreValue');
+    const judgeTextEl = document.getElementById('judgeText');
+    const resultExplainEl = document.getElementById('resultExplain');
+    const recordsBody = document.getElementById('recordsBody');
+    const summaryEl = document.getElementById('summary');
+
+    function highlightStrategy() {
+      strategyCards.forEach(card => {
+        card.classList.toggle('active', card.dataset.code === strategySelect.value);
+      });
+    }
+
+    function rollDie() {
+      return Math.floor(Math.random() * 6) + 1;
+    }
+
+    function average(arr) {
+      return arr.reduce((a, b) => a + b, 0) / arr.length;
+    }
+
+    function computeSelectedValue(strategy, rolls) {
+      const sorted = [...rolls].sort((a, b) => a - b);
+      if (strategy === 'A') return rolls[0];
+      if (strategy === 'B') return average(rolls);
+      if (strategy === 'C') return average(sorted.slice(1));
+      return sorted[2];
+    }
+
+    function judgeScore(selectedValue) {
+      if (selectedValue <= 2) {
+        return { score: -10, label: '大失敗', className: 'bad' };
+      }
+      if (selectedValue < 4) {
+        return { score: 0, label: '失敗', className: 'warn' };
+      }
+      return { score: 10, label: '成功', className: 'good' };
+    }
+
+    function explainStrategy(strategy) {
+      if (strategy === 'A') return '1個目だけ採用。爆発はあるが、最もブレやすい方法です。';
+      if (strategy === 'B') return '5個の平均を採用。極端な出目をならして安定させます。';
+      if (strategy === 'C') return '最低値を1つ切り捨てるので、大失敗を避けやすい方法です。';
+      return '真ん中の値だけを採用。外れ値の影響を受けにくい方法です。';
+    }
+
+    function renderCurrent() {
+      rollsEl.innerHTML = '';
+      if (!current) {
+        selectedValueEl.textContent = '-';
+        scoreValueEl.textContent = '-';
+        judgeTextEl.textContent = '-';
+        judgeTextEl.className = 'value';
+        resultExplainEl.textContent = 'まだ実行していません。';
+        return;
+      }
+
+      current.rolls.forEach(v => {
+        const die = document.createElement('div');
+        die.className = 'die';
+        die.textContent = v;
+        rollsEl.appendChild(die);
+      });
+
+      selectedValueEl.textContent = Number.isInteger(current.selectedValue) ? current.selectedValue : current.selectedValue.toFixed(2);
+      scoreValueEl.textContent = current.score;
+      judgeTextEl.textContent = current.judgeLabel;
+      judgeTextEl.className = 'value ' + current.judgeClass;
+      resultExplainEl.textContent = explainStrategy(current.strategy);
+    }
+
+    function renderRecords() {
+      if (records.length === 0) {
+        recordsBody.innerHTML = '<tr><td colspan="6" class="muted">まだ記録がありません。</td></tr>';
+      } else {
+        recordsBody.innerHTML = records.map(r => `
+          <tr>
+            <td>${r.roundLabel}</td>
+            <td>${r.teamName}</td>
+            <td>${strategyNames[r.strategy]}</td>
+            <td>${r.rolls.join(', ')}</td>
+            <td>${Number.isInteger(r.selectedValue) ? r.selectedValue : r.selectedValue.toFixed(2)}</td>
+            <td class="${r.judgeClass}">${r.score}</td>
+          </tr>
+        `).join('');
+      }
+      renderSummary();
+    }
+
+    function renderSummary() {
+      if (records.length < 2) {
+        summaryEl.className = 'muted';
+        summaryEl.textContent = '同じ戦略で複数回保存すると、安定性の比較が表示されます。';
+        return;
+      }
+
+      const groups = {};
+      records.forEach(r => {
+        if (!groups[r.strategy]) groups[r.strategy] = [];
+        groups[r.strategy].push(r);
+      });
+
+      const html = Object.entries(groups).map(([strategy, items]) => {
+        const scores = items.map(i => i.score);
+        const avgScore = average(scores);
+        const minScore = Math.min(...scores);
+        const maxScore = Math.max(...scores);
+        const spread = maxScore - minScore;
+        const failures = items.filter(i => i.score <= 0).length;
+
+        let stabilityClass = 'bad';
+        let stabilityLabel = 'ブレ大';
+
+        if (spread <= 10 && failures <= 1) {
+          stabilityClass = 'good';
+          stabilityLabel = '安定';
+        } else if (spread <= 20 && failures <= 2) {
+          stabilityClass = 'warn';
+          stabilityLabel = 'やや安定';
+        }
+
+        return `
+          <div style="margin-bottom:12px;">
+            <strong>${strategyNames[strategy]}</strong><br>
+            平均点：${avgScore.toFixed(1)} ｜ 最小：${minScore} ｜ 最大：${maxScore} ｜ ブレ幅：${spread} ｜ 失敗回数：${failures} ｜ <span class="${stabilityClass}">${stabilityLabel}</span>
+          </div>
+        `;
+      }).join('');
+
+      summaryEl.className = '';
+      summaryEl.innerHTML = html + '<div class="muted" style="margin-top:10px;">平均点が高くても、ブレ幅が大きく大失敗が多い戦略は再現性が低いと考えられます。</div>';
+    }
+
+    document.getElementById('playBtn').addEventListener('click', () => {
+      const rolls = Array.from({ length: 5 }, rollDie);
+      const strategy = strategySelect.value;
+      const selectedValue = computeSelectedValue(strategy, rolls);
+      const judged = judgeScore(selectedValue);
+
+      current = {
+        teamName: teamNameEl.value.trim() || '無名チーム',
+        roundLabel: roundLabelEl.value.trim() || 'ラウンド',
+        strategy,
+        rolls,
+        selectedValue,
+        score: judged.score,
+        judgeLabel: judged.label,
+        judgeClass: judged.className
+      };
+
+      renderCurrent();
+    });
+
+    document.getElementById('saveBtn').addEventListener('click', () => {
+      if (!current) return;
+      records.push({ ...current });
+      renderRecords();
+    });
+
+    document.getElementById('resetCurrentBtn').addEventListener('click', () => {
+      current = null;
+      renderCurrent();
+    });
+
+    document.getElementById('resetAllBtn').addEventListener('click', () => {
+      current = null;
+      records = [];
+      renderCurrent();
+      renderRecords();
+    });
+
+    strategySelect.addEventListener('change', highlightStrategy);
+
+    highlightStrategy();
+    renderCurrent();
+    renderRecords();
+  </script>
+</body>
+</html>
