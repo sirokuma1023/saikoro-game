@@ -3,245 +3,175 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>サイコロ販売ゲーム｜再現性を体験する</title>
+  <title>サイコロ販売ゲーム｜授業用フルUI版</title>
   <style>
-    :root {
-      --bg: #f7f8fc;
-      --card: #ffffff;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --line: #e5e7eb;
-      --blue: #2563eb;
-      --blue-2: #1d4ed8;
-      --green: #059669;
-      --orange: #d97706;
-      --red: #dc2626;
-      --shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
-      --radius: 18px;
+    :root{
+      --bg:#f6f8fc;
+      --card:#ffffff;
+      --line:#e5e7eb;
+      --text:#111827;
+      --muted:#6b7280;
+      --blue:#2563eb;
+      --blue2:#1d4ed8;
+      --green:#059669;
+      --orange:#d97706;
+      --red:#dc2626;
+      --shadow:0 10px 28px rgba(0,0,0,.08);
+      --radius:18px;
     }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.55;
     }
-
-    .wrap {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 24px;
+    .wrap{max-width:1280px;margin:0 auto;padding:24px}
+    .hero{
+      background:linear-gradient(135deg,#eff6ff 0%,#fff 70%);
+      border:1px solid var(--line);
+      border-radius:24px;
+      box-shadow:var(--shadow);
+      padding:28px;
+      margin-bottom:20px;
     }
-
-    .hero {
-      background: linear-gradient(135deg, #eff6ff 0%, #ffffff 70%);
-      border: 1px solid var(--line);
-      border-radius: 24px;
-      box-shadow: var(--shadow);
-      padding: 28px;
-      margin-bottom: 22px;
+    .pill{
+      display:inline-block;
+      background:#dbeafe;
+      color:#1d4ed8;
+      padding:6px 12px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:800;
+      margin-bottom:10px;
     }
-
-    h1, h2, h3 {
-      margin: 0 0 12px;
-      letter-spacing: -0.02em;
+    h1,h2,h3{margin:0 0 12px;letter-spacing:-0.02em}
+    p{margin:0 0 10px}
+    .muted{color:var(--muted)}
+    .layout{display:grid;grid-template-columns:1.25fr 1fr;gap:20px}
+    .stack{display:grid;gap:18px}
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:20px;
     }
-
-    p { margin: 0 0 10px; }
-
-    .muted { color: var(--muted); }
-
-    .pill {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--blue-2);
-      background: #dbeafe;
-      border-radius: 999px;
-      padding: 7px 12px;
-      margin-bottom: 10px;
+    .teacher{background:#fff7ed;border-color:#fed7aa}
+    .row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+    .field{flex:1 1 180px}
+    label{
+      display:block;
+      font-size:13px;
+      color:var(--muted);
+      font-weight:700;
+      margin-bottom:6px;
     }
-
-    .layout {
-      display: grid;
-      grid-template-columns: 1.25fr 1fr;
-      gap: 20px;
+    input,select{
+      width:100%;
+      padding:10px 12px;
+      border:1px solid #d1d5db;
+      border-radius:12px;
+      font-size:14px;
+      background:#fff;
     }
-
-    .stack {
-      display: grid;
-      gap: 18px;
+    button{
+      border:0;
+      border-radius:12px;
+      padding:12px 16px;
+      cursor:pointer;
+      font-size:14px;
+      font-weight:800;
+      transition:.15s ease;
     }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 20px;
+    button:hover{transform:translateY(-1px)}
+    .primary{background:var(--blue);color:#fff}
+    .primary:hover{background:var(--blue2)}
+    .secondary{background:#e0e7ff;color:#3730a3}
+    .ghost{background:#f3f4f6;color:#111827}
+    .danger{background:#fee2e2;color:#991b1b}
+    .strategy-grid,.kpi-grid,.comparison-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
     }
-
-    .row {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      align-items: end;
+    .strategy,.metric{
+      border:1px solid var(--line);
+      border-radius:14px;
+      background:#fafafa;
+      padding:14px;
     }
-
-    .field {
-      flex: 1 1 180px;
+    .strategy.active{
+      border-color:#93c5fd;
+      background:#eff6ff;
     }
-
-    label {
-      display: block;
-      font-size: 13px;
-      color: var(--muted);
-      font-weight: 700;
-      margin-bottom: 6px;
+    .label{font-size:13px;color:var(--muted);font-weight:700}
+    .value{font-size:30px;font-weight:900;letter-spacing:-0.03em;margin-top:4px}
+    .value.small{font-size:22px}
+    .good{color:var(--green);font-weight:800}
+    .warn{color:var(--orange);font-weight:800}
+    .bad{color:var(--red);font-weight:800}
+    .rolls{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+    .die{
+      width:46px;height:46px;
+      display:grid;place-items:center;
+      border-radius:12px;
+      background:#111827;color:#fff;
+      font-size:20px;font-weight:900;
     }
-
-    input, select {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1px solid #d1d5db;
-      background: #fff;
-      font-size: 14px;
+    .mini{
+      display:inline-block;
+      font-size:12px;
+      font-weight:700;
+      padding:4px 8px;
+      border-radius:999px;
+      background:#f3f4f6;
+      color:#374151;
     }
-
-    button {
-      border: 0;
-      border-radius: 12px;
-      padding: 12px 16px;
-      cursor: pointer;
-      font-size: 14px;
-      font-weight: 800;
-      transition: 0.15s ease;
+    .progress{
+      width:100%;
+      height:10px;
+      background:#e5e7eb;
+      border-radius:999px;
+      overflow:hidden;
+      margin-top:8px;
     }
-
-    button:hover { transform: translateY(-1px); }
-
-    .primary { background: var(--blue); color: #fff; }
-    .primary:hover { background: var(--blue-2); }
-    .secondary { background: #e0e7ff; color: #3730a3; }
-    .ghost { background: #f3f4f6; color: #111827; }
-
-    .strategy-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
+    .progress > div{
+      height:100%;
+      background:var(--blue);
     }
-
-    .strategy {
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 14px;
-      background: #fafafa;
+    table{
+      width:100%;
+      border-collapse:collapse;
+      font-size:14px;
     }
-
-    .strategy.active {
-      border-color: #93c5fd;
-      background: #eff6ff;
+    th,td{
+      padding:9px 8px;
+      border-bottom:1px solid var(--line);
+      text-align:center;
+      vertical-align:middle;
     }
-
-    .kpi-box {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
+    th{
+      background:#fafafa;
+      color:var(--muted);
+      font-weight:800;
     }
-
-    .metric {
-      background: #fafafa;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 14px;
-    }
-
-    .metric .label {
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .metric .value {
-      font-size: 32px;
-      font-weight: 900;
-      letter-spacing: -0.03em;
-      margin-top: 4px;
-    }
-
-    .rolls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 8px;
-    }
-
-    .die {
-      width: 46px;
-      height: 46px;
-      display: grid;
-      place-items: center;
-      border-radius: 12px;
-      background: #111827;
-      color: #fff;
-      font-size: 20px;
-      font-weight: 900;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 14px;
-    }
-
-    th, td {
-      padding: 9px 8px;
-      border-bottom: 1px solid var(--line);
-      text-align: center;
-      vertical-align: middle;
-    }
-
-    th {
-      background: #fafafa;
-      color: var(--muted);
-      font-weight: 800;
-    }
-
-    .good { color: var(--green); font-weight: 800; }
-    .warn { color: var(--orange); font-weight: 800; }
-    .bad { color: var(--red); font-weight: 800; }
-
-    .teacher {
-      background: #fff7ed;
-      border-color: #fed7aa;
-    }
-
-    .teacher ul {
-      margin: 10px 0 0 18px;
-      padding: 0;
-    }
-
-    .small {
-      font-size: 12px;
-    }
-
-    @media (max-width: 900px) {
-      .layout { grid-template-columns: 1fr; }
-      .strategy-grid, .kpi-box { grid-template-columns: 1fr; }
-      .wrap { padding: 16px; }
+    ul{margin:10px 0 0 18px;padding:0}
+    .small-text{font-size:12px}
+    @media (max-width:960px){
+      .layout{grid-template-columns:1fr}
+      .strategy-grid,.kpi-grid,.comparison-grid{grid-template-columns:1fr}
+      .wrap{padding:16px}
     }
   </style>
 </head>
 <body>
   <div class="wrap">
     <section class="hero">
-      <div class="pill">授業用Webアプリ</div>
+      <div class="pill">授業用Webアプリ｜フルUI版</div>
       <h1>サイコロ販売ゲーム｜再現性を体験する</h1>
-      <p class="muted">「たまたま勝つ」と「安定して勝つ」の違いを、サイコロの戦略比較で見える化するアプリです。今回は差が出やすいように、<strong>5個のサイコロ</strong>、<strong>成功／失敗の閾値</strong>、<strong>失敗ペナルティ</strong>、<strong>複数ラウンド比較</strong>を入れています。</p>
+      <p class="muted">5個のサイコロを使い、「運」と「安定」の違いを比較する授業用アプリです。戦略ごとのブレ幅、チーム比較、成功率、失敗回数、平均点を同時に確認できます。</p>
     </section>
 
     <div class="layout">
@@ -266,18 +196,26 @@
               <label for="roundLabel">ラウンド名</label>
               <input id="roundLabel" value="ラウンド1" />
             </div>
+            <div class="field">
+              <label for="maxRounds">回数制限</label>
+              <select id="maxRounds">
+                <option value="3">3回</option>
+                <option value="5" selected>5回</option>
+                <option value="10">10回</option>
+              </select>
+            </div>
           </div>
         </section>
 
         <section class="card">
           <h2>2. ルール</h2>
-          <p>サイコロを <strong>5個</strong> 振ります。各戦略で採用する値を決め、その採用値に対して次の点数ルールを適用します。</p>
+          <p>サイコロを <strong>5個</strong> 振ります。戦略ごとに採用値を決め、その値で得点を判定します。</p>
           <ul>
             <li>採用値が <strong>4以上</strong> → <strong>+10点</strong>（成功）</li>
             <li>採用値が <strong>3以下</strong> → <strong>0点</strong>（失敗）</li>
-            <li>ただし採用値が <strong>1または2</strong> → <strong>-10点</strong>（大失敗ペナルティ）</li>
+            <li>採用値が <strong>1または2</strong> → <strong>-10点</strong>（大失敗）</li>
           </ul>
-          <p class="muted small">この設計により、単発の運任せは上下にブレやすく、安定型は大失敗を避けやすくなります。</p>
+          <p class="muted small-text">「平均」「保険」「中央値」は、大失敗を避けやすい設計です。単発の高得点より、安定して点を取れるかに注目します。</p>
         </section>
 
         <section class="card">
@@ -285,7 +223,7 @@
           <div class="strategy-grid" id="strategyCards">
             <div class="strategy" data-code="A"><strong>A：運ゲー型</strong><br><span class="muted">1個目だけ採用。大当たりはあるが、最もブレる。</span></div>
             <div class="strategy" data-code="B"><strong>B：平均型</strong><br><span class="muted">5個の平均。極端な出目がならされる。</span></div>
-            <div class="strategy" data-code="C"><strong>C：保険型</strong><br><span class="muted">最低値を捨てて平均。大失敗を切りやすい。</span></div>
+            <div class="strategy" data-code="C"><strong>C：保険型</strong><br><span class="muted">最低値を1つ捨てて平均。大失敗を切りやすい。</span></div>
             <div class="strategy" data-code="D"><strong>D：中央値型</strong><br><span class="muted">真ん中の値を使う。外れ値の影響を抑える。</span></div>
           </div>
         </section>
@@ -295,16 +233,26 @@
           <div class="row" style="margin-top:10px;">
             <button class="primary" id="playBtn">5個振る</button>
             <button class="secondary" id="saveBtn">結果を保存</button>
+            <button class="ghost" id="nextRoundBtn">次ラウンドへ</button>
             <button class="ghost" id="resetCurrentBtn">現在結果を消す</button>
-            <button class="ghost" id="resetAllBtn">全記録を消す</button>
+            <button class="danger" id="resetAllBtn">全記録を消す</button>
+          </div>
+
+          <div class="metric" style="margin-top:14px;">
+            <div class="label">進行状況</div>
+            <div class="row" style="justify-content:space-between;">
+              <div class="value small" id="progressText">0 / 5</div>
+              <div class="mini" id="limitStatus">保存待ち</div>
+            </div>
+            <div class="progress"><div id="progressBar" style="width:0%"></div></div>
           </div>
 
           <div style="margin-top:16px;">
-            <div class="muted">出目</div>
+            <div class="label">出目</div>
             <div class="rolls" id="rolls"></div>
           </div>
 
-          <div class="kpi-box" style="margin-top:16px;">
+          <div class="kpi-grid" style="margin-top:16px;">
             <div class="metric">
               <div class="label">採用値</div>
               <div class="value" id="selectedValue">-</div>
@@ -317,15 +265,20 @@
 
           <div class="metric" style="margin-top:12px;">
             <div class="label">判定</div>
-            <div class="value" id="judgeText" style="font-size:24px;">-</div>
+            <div class="value small" id="judgeText">-</div>
             <div class="muted" id="resultExplain" style="margin-top:6px;">まだ実行していません。</div>
           </div>
+        </section>
+
+        <section class="card">
+          <h2>5. チームKPI</h2>
+          <div id="teamKpiPanel" class="muted">1チーム分の記録を保存すると表示されます。</div>
         </section>
       </div>
 
       <div class="stack">
         <section class="card">
-          <h2>5. 記録一覧</h2>
+          <h2>6. 記録一覧</h2>
           <table>
             <thead>
               <tr>
@@ -344,16 +297,21 @@
         </section>
 
         <section class="card">
-          <h2>6. 比較サマリー</h2>
+          <h2>7. 戦略比較</h2>
           <div id="summary" class="muted">同じ戦略で複数回保存すると、安定性の比較が表示されます。</div>
+        </section>
+
+        <section class="card">
+          <h2>8. チーム比較</h2>
+          <div id="teamComparison" class="muted">2チーム以上保存すると表示されます。</div>
         </section>
 
         <section class="card teacher">
           <h2>授業での使い方</h2>
           <ul>
             <li>各チームに戦略を固定で割り当てる。</li>
-            <li>同じ戦略で3ラウンドくらい回す。</li>
-            <li>平均点だけでなく、<strong>ブレ幅</strong>と<strong>大失敗の数</strong>を比較する。</li>
+            <li>同じ戦略で3〜5ラウンド回す。</li>
+            <li>平均点だけでなく、<strong>成功率</strong>、<strong>失敗回数</strong>、<strong>ブレ幅</strong>を見る。</li>
             <li>最後に「もう一回やるならどの戦略か」を考えさせる。</li>
           </ul>
         </section>
@@ -362,13 +320,7 @@
   </div>
 
   <script>
-    const strategyNames = {
-      A: '運ゲー型',
-      B: '平均型',
-      C: '保険型',
-      D: '中央値型'
-    };
-
+    const strategyNames = { A:'運ゲー型', B:'平均型', C:'保険型', D:'中央値型' };
     let current = null;
     let records = [];
 
@@ -376,6 +328,7 @@
     const strategyCards = document.querySelectorAll('.strategy');
     const teamNameEl = document.getElementById('teamName');
     const roundLabelEl = document.getElementById('roundLabel');
+    const maxRoundsEl = document.getElementById('maxRounds');
     const rollsEl = document.getElementById('rolls');
     const selectedValueEl = document.getElementById('selectedValue');
     const scoreValueEl = document.getElementById('scoreValue');
@@ -383,23 +336,22 @@
     const resultExplainEl = document.getElementById('resultExplain');
     const recordsBody = document.getElementById('recordsBody');
     const summaryEl = document.getElementById('summary');
+    const teamComparisonEl = document.getElementById('teamComparison');
+    const teamKpiPanelEl = document.getElementById('teamKpiPanel');
+    const progressTextEl = document.getElementById('progressText');
+    const progressBarEl = document.getElementById('progressBar');
+    const limitStatusEl = document.getElementById('limitStatus');
 
     function highlightStrategy() {
       strategyCards.forEach(card => {
         card.classList.toggle('active', card.dataset.code === strategySelect.value);
       });
     }
-
-    function rollDie() {
-      return Math.floor(Math.random() * 6) + 1;
-    }
-
-    function average(arr) {
-      return arr.reduce((a, b) => a + b, 0) / arr.length;
-    }
+    function rollDie(){ return Math.floor(Math.random()*6)+1; }
+    function average(arr){ return arr.reduce((a,b)=>a+b,0)/arr.length; }
 
     function computeSelectedValue(strategy, rolls) {
-      const sorted = [...rolls].sort((a, b) => a - b);
+      const sorted = [...rolls].sort((a,b)=>a-b);
       if (strategy === 'A') return rolls[0];
       if (strategy === 'B') return average(rolls);
       if (strategy === 'C') return average(sorted.slice(1));
@@ -407,13 +359,9 @@
     }
 
     function judgeScore(selectedValue) {
-      if (selectedValue <= 2) {
-        return { score: -10, label: '大失敗', className: 'bad' };
-      }
-      if (selectedValue < 4) {
-        return { score: 0, label: '失敗', className: 'warn' };
-      }
-      return { score: 10, label: '成功', className: 'good' };
+      if (selectedValue <= 2) return { score:-10, label:'大失敗', className:'bad' };
+      if (selectedValue < 4) return { score:0, label:'失敗', className:'warn' };
+      return { score:10, label:'成功', className:'good' };
     }
 
     function explainStrategy(strategy) {
@@ -423,13 +371,32 @@
       return '真ん中の値だけを採用。外れ値の影響を受けにくい方法です。';
     }
 
+    function countRoundsForCurrentTeam() {
+      const team = teamNameEl.value.trim() || '無名チーム';
+      return records.filter(r => r.teamName === team).length;
+    }
+
+    function updateProgress() {
+      const maxRounds = Number(maxRoundsEl.value);
+      const currentCount = countRoundsForCurrentTeam();
+      progressTextEl.textContent = `${currentCount} / ${maxRounds}`;
+      progressBarEl.style.width = `${Math.min((currentCount / maxRounds) * 100, 100)}%`;
+      if (currentCount >= maxRounds) {
+        limitStatusEl.textContent = '回数上限に到達';
+        limitStatusEl.className = 'mini bad';
+      } else {
+        limitStatusEl.textContent = '保存可能';
+        limitStatusEl.className = 'mini';
+      }
+    }
+
     function renderCurrent() {
       rollsEl.innerHTML = '';
       if (!current) {
         selectedValueEl.textContent = '-';
         scoreValueEl.textContent = '-';
         judgeTextEl.textContent = '-';
-        judgeTextEl.className = 'value';
+        judgeTextEl.className = 'value small';
         resultExplainEl.textContent = 'まだ実行していません。';
         return;
       }
@@ -444,26 +411,8 @@
       selectedValueEl.textContent = Number.isInteger(current.selectedValue) ? current.selectedValue : current.selectedValue.toFixed(2);
       scoreValueEl.textContent = current.score;
       judgeTextEl.textContent = current.judgeLabel;
-      judgeTextEl.className = 'value ' + current.judgeClass;
+      judgeTextEl.className = 'value small ' + current.judgeClass;
       resultExplainEl.textContent = explainStrategy(current.strategy);
-    }
-
-    function renderRecords() {
-      if (records.length === 0) {
-        recordsBody.innerHTML = '<tr><td colspan="6" class="muted">まだ記録がありません。</td></tr>';
-      } else {
-        recordsBody.innerHTML = records.map(r => `
-          <tr>
-            <td>${r.roundLabel}</td>
-            <td>${r.teamName}</td>
-            <td>${strategyNames[r.strategy]}</td>
-            <td>${r.rolls.join(', ')}</td>
-            <td>${Number.isInteger(r.selectedValue) ? r.selectedValue : r.selectedValue.toFixed(2)}</td>
-            <td class="${r.judgeClass}">${r.score}</td>
-          </tr>
-        `).join('');
-      }
-      renderSummary();
     }
 
     function renderSummary() {
@@ -485,11 +434,11 @@
         const minScore = Math.min(...scores);
         const maxScore = Math.max(...scores);
         const spread = maxScore - minScore;
+        const successRate = (items.filter(i => i.score > 0).length / items.length) * 100;
         const failures = items.filter(i => i.score <= 0).length;
 
         let stabilityClass = 'bad';
         let stabilityLabel = 'ブレ大';
-
         if (spread <= 10 && failures <= 1) {
           stabilityClass = 'good';
           stabilityLabel = '安定';
@@ -499,15 +448,157 @@
         }
 
         return `
-          <div style="margin-bottom:12px;">
-            <strong>${strategyNames[strategy]}</strong><br>
-            平均点：${avgScore.toFixed(1)} ｜ 最小：${minScore} ｜ 最大：${maxScore} ｜ ブレ幅：${spread} ｜ 失敗回数：${failures} ｜ <span class="${stabilityClass}">${stabilityLabel}</span>
+          <div class="metric" style="margin-bottom:12px;">
+            <div class="label">${strategyNames[strategy]}</div>
+            <div>平均点：<strong>${avgScore.toFixed(1)}</strong></div>
+            <div>成功率：<strong>${successRate.toFixed(0)}%</strong></div>
+            <div>失敗回数：<strong>${failures}</strong></div>
+            <div>ブレ幅：<strong>${spread}</strong> ｜ <span class="${stabilityClass}">${stabilityLabel}</span></div>
           </div>
         `;
       }).join('');
 
       summaryEl.className = '';
-      summaryEl.innerHTML = html + '<div class="muted" style="margin-top:10px;">平均点が高くても、ブレ幅が大きく大失敗が多い戦略は再現性が低いと考えられます。</div>';
+      summaryEl.innerHTML = html + '<div class="muted" style="margin-top:10px;">平均点だけでなく、成功率とブレ幅を見ると「もう一回やっても同じ結果が出るか」が分かります。</div>';
+    }
+
+    function renderTeamComparison() {
+      if (records.length === 0) {
+        teamComparisonEl.className = 'muted';
+        teamComparisonEl.textContent = '2チーム以上保存すると表示されます。';
+        return;
+      }
+
+      const groups = {};
+      records.forEach(r => {
+        if (!groups[r.teamName]) groups[r.teamName] = [];
+        groups[r.teamName].push(r);
+      });
+
+      const teamNames = Object.keys(groups);
+      if (teamNames.length < 2) {
+        teamComparisonEl.className = 'muted';
+        teamComparisonEl.textContent = '2チーム以上保存すると表示されます。';
+        return;
+      }
+
+      const stats = teamNames.map(name => {
+        const items = groups[name];
+        const scores = items.map(i => i.score);
+        return {
+          name,
+          avg: average(scores).toFixed(1),
+          success: items.filter(i => i.score > 0).length,
+          fail: items.filter(i => i.score <= 0).length,
+          spread: Math.max(...scores) - Math.min(...scores),
+          rounds: items.length
+        };
+      });
+
+      teamComparisonEl.className = '';
+      teamComparisonEl.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>チーム</th>
+              <th>平均点</th>
+              <th>成功回数</th>
+              <th>失敗回数</th>
+              <th>ブレ幅</th>
+              <th>回数</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${stats.map(s => `
+              <tr>
+                <td>${s.name}</td>
+                <td>${s.avg}</td>
+                <td class="good">${s.success}</td>
+                <td class="${s.fail > 0 ? 'bad' : 'good'}">${s.fail}</td>
+                <td>${s.spread}</td>
+                <td>${s.rounds}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function renderTeamKpi() {
+      const team = teamNameEl.value.trim() || '無名チーム';
+      const items = records.filter(r => r.teamName === team);
+
+      if (items.length === 0) {
+        teamKpiPanelEl.className = 'muted';
+        teamKpiPanelEl.textContent = '1チーム分の記録を保存すると表示されます。';
+        return;
+      }
+
+      const scores = items.map(i => i.score);
+      const avgScore = average(scores);
+      const success = items.filter(i => i.score > 0).length;
+      const fail = items.filter(i => i.score === 0).length;
+      const disaster = items.filter(i => i.score < 0).length;
+      const successRate = (success / items.length) * 100;
+      const spread = Math.max(...scores) - Math.min(...scores);
+
+      let comment = 'まだ不安定';
+      let commentClass = 'bad';
+      if (successRate >= 60 && spread <= 20 && disaster <= 1) {
+        comment = '再現性あり';
+        commentClass = 'good';
+      } else if (successRate >= 40 && spread <= 20) {
+        comment = 'やや再現性あり';
+        commentClass = 'warn';
+      }
+
+      teamKpiPanelEl.className = '';
+      teamKpiPanelEl.innerHTML = `
+        <div class="comparison-grid">
+          <div class="metric">
+            <div class="label">${team} の平均点</div>
+            <div class="value">${avgScore.toFixed(1)}</div>
+          </div>
+          <div class="metric">
+            <div class="label">${team} の成功率</div>
+            <div class="value">${successRate.toFixed(0)}%</div>
+          </div>
+          <div class="metric">
+            <div class="label">失敗内訳</div>
+            <div class="value small">失敗 ${fail} ／ 大失敗 ${disaster}</div>
+          </div>
+          <div class="metric">
+            <div class="label">ブレ幅</div>
+            <div class="value">${spread}</div>
+          </div>
+        </div>
+        <div class="metric" style="margin-top:12px;">
+          <div class="label">評価</div>
+          <div class="value small ${commentClass}">${comment}</div>
+          <div class="muted" style="margin-top:6px;">平均点だけでなく、成功率・大失敗の少なさ・ブレ幅をまとめて見て判断します。</div>
+        </div>
+      `;
+    }
+
+    function renderRecords() {
+      if (records.length === 0) {
+        recordsBody.innerHTML = '<tr><td colspan="6" class="muted">まだ記録がありません。</td></tr>';
+      } else {
+        recordsBody.innerHTML = records.map(r => `
+          <tr>
+            <td>${r.roundLabel}</td>
+            <td>${r.teamName}</td>
+            <td>${strategyNames[r.strategy]}</td>
+            <td>${r.rolls.join(', ')}</td>
+            <td>${Number.isInteger(r.selectedValue) ? r.selectedValue : r.selectedValue.toFixed(2)}</td>
+            <td class="${r.judgeClass}">${r.score}</td>
+          </tr>
+        `).join('');
+      }
+      renderSummary();
+      renderTeamComparison();
+      renderTeamKpi();
+      updateProgress();
     }
 
     document.getElementById('playBtn').addEventListener('click', () => {
@@ -515,25 +606,40 @@
       const strategy = strategySelect.value;
       const selectedValue = computeSelectedValue(strategy, rolls);
       const judged = judgeScore(selectedValue);
-
       current = {
         teamName: teamNameEl.value.trim() || '無名チーム',
         roundLabel: roundLabelEl.value.trim() || 'ラウンド',
-        strategy,
-        rolls,
-        selectedValue,
+        strategy, rolls, selectedValue,
         score: judged.score,
         judgeLabel: judged.label,
         judgeClass: judged.className
       };
-
       renderCurrent();
     });
 
     document.getElementById('saveBtn').addEventListener('click', () => {
       if (!current) return;
+      const maxRounds = Number(maxRoundsEl.value);
+      const sameTeamCount = countRoundsForCurrentTeam();
+      if (sameTeamCount >= maxRounds) {
+        alert('このチームは回数上限に達しています。別チームに切り替えるか、全記録をリセットしてください。');
+        return;
+      }
       records.push({ ...current });
       renderRecords();
+    });
+
+    document.getElementById('nextRoundBtn').addEventListener('click', () => {
+      const currentLabel = roundLabelEl.value.trim();
+      const match = currentLabel.match(/(\d+)$/);
+      if (match) {
+        const nextNum = Number(match[1]) + 1;
+        roundLabelEl.value = currentLabel.replace(/(\d+)$/, String(nextNum));
+      } else {
+        roundLabelEl.value = currentLabel + ' 2';
+      }
+      current = null;
+      renderCurrent();
     });
 
     document.getElementById('resetCurrentBtn').addEventListener('click', () => {
@@ -549,6 +655,8 @@
     });
 
     strategySelect.addEventListener('change', highlightStrategy);
+    teamNameEl.addEventListener('input', () => { updateProgress(); renderTeamKpi(); });
+    maxRoundsEl.addEventListener('change', updateProgress);
 
     highlightStrategy();
     renderCurrent();
